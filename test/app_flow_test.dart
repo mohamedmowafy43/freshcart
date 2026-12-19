@@ -84,8 +84,8 @@ void main() {
 
   testWidgets('search, category and sort', (tester) async {
     await openApp(tester);
-    expect(find.text('43 products'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'milk');
+    expect(find.text('53 products'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'apple');
     await tester.pumpAndSettle();
     expect(find.text('2 products'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'zzz');
@@ -94,13 +94,13 @@ void main() {
     await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();
     await tapText(tester, 'Fruits');
-    expect(find.text('8 products'), findsOneWidget);
+    expect(find.text('7 products'), findsOneWidget);
     await tester.tap(find.text('Sort'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Price: low to high').last);
     await tester.pumpAndSettle();
-    final cheap = tester.getTopLeft(find.text('Tangerines'));
-    final next = tester.getTopLeft(find.text('Lemons'));
+    final cheap = tester.getTopLeft(find.text('Mandarins'));
+    final next = tester.getTopLeft(find.text('Navel Oranges'));
     expect(cheap.dx < next.dx && cheap.dy == next.dy, isTrue);
   });
 
@@ -110,11 +110,11 @@ void main() {
     await tapText(tester, 'Red Apples');
     await tester.tap(find.byTooltip('Increase quantity'));
     await tester.pumpAndSettle();
-    expect(find.text('Add  EGP 130.00'), findsOneWidget);
-    await tapText(tester, 'Add  EGP 130.00');
+    expect(find.text('Add  EGP 108.00'), findsOneWidget);
+    await tapText(tester, 'Add  EGP 108.00');
 
     await tapText(tester, 'Cart');
-    expect(find.text('EGP 155.00'), findsOneWidget);
+    expect(find.text('EGP 133.00'), findsOneWidget);
     await tapText(tester, 'Checkout');
     await tapText(tester, 'Place order');
     expect(find.text('Address is required'), findsOneWidget);
@@ -193,8 +193,8 @@ void main() {
     testWidgets('no overflow on ${setup.$1} with text x${setup.$2}',
         (tester) async {
       await openApp(tester, size: setup.$1, textScale: setup.$2);
-      await tapText(tester, 'Bananas');
-      await tapText(tester, 'Add  EGP 35.00');
+      await tapText(tester, 'Balady Bananas');
+      await tapText(tester, 'Add  EGP 22.00');
       await tapText(tester, 'Cart');
       await tapText(tester, 'Checkout');
       await tester.enterText(field('Address'), '12 El Nozha St, flat 3');

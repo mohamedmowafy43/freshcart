@@ -68,15 +68,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         children: [
           Stack(
             children: [
-              Container(
-                height: 280,
-                width: double.infinity,
-                padding: const EdgeInsets.all(40),
-                decoration: BoxDecoration(
-                  color: AppTheme.lightGreen,
-                  borderRadius: BorderRadius.circular(24),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Image.asset(
+                  product.image,
+                  height: 300,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
-                child: Image.asset(product.image, fit: BoxFit.contain),
               ),
               if (product.hasDiscount)
                 Positioned(

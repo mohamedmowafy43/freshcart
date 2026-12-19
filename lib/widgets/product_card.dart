@@ -72,12 +72,11 @@ class ProductCard extends StatelessWidget {
   Widget _buildImage() {
     return Stack(
       children: [
-        Container(
+        Image.asset(
+          product.image,
           width: double.infinity,
           height: double.infinity,
-          color: AppTheme.lightGreen,
-          padding: const EdgeInsets.all(18),
-          child: Image.asset(product.image, fit: BoxFit.contain),
+          fit: BoxFit.cover,
         ),
         if (product.hasDiscount)
           Positioned(
@@ -86,9 +85,10 @@ class ProductCard extends StatelessWidget {
             child: DiscountBadge(percent: product.discountPercent),
           ),
         Positioned(
-          right: 0,
-          top: 0,
+          right: 4,
+          top: 4,
           child: IconButton(
+            style: IconButton.styleFrom(backgroundColor: Colors.white),
             tooltip: isFavorite ? 'Remove from favorites' : 'Add to favorites',
             onPressed: onFavorite,
             icon: Icon(

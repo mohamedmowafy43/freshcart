@@ -51,9 +51,9 @@ void main() {
     });
     test('filter by category and search text', () {
       expect(filterProducts(allCategory, '').length, allProducts.length);
-      expect(filterProducts('Dairy', '').length, 4);
-      expect(filterProducts(allCategory, ' MILK ').length, 2);
-      expect(filterProducts('Dairy', 'milk').length, 1);
+      expect(filterProducts('Dairy', '').length, 7);
+      expect(filterProducts(allCategory, ' APPLE ').length, 2);
+      expect(filterProducts('Fruits', 'apple').length, 1);
       expect(filterProducts(allCategory, 'xyz'), isEmpty);
     });
   });
@@ -108,9 +108,9 @@ void main() {
   });
 
   group('ShopData', () {
-    final apples = allProducts[0]; // EGP 65
-    final steak =
-        allProducts.firstWhere((product) => product.name == 'Beef Steak');
+    final apples = allProducts[0]; // EGP 54
+    final beef = // EGP 272.50
+        allProducts.firstWhere((item) => item.name == 'Balady Beef Rib-Eye');
 
     Future<Order> placeOrder(ShopData shop) => shop.placeOrder(
           customerName: 'Amr',
@@ -124,9 +124,9 @@ void main() {
       final shop = ShopData('a');
       expect(shop.deliveryFee, 0);
       await shop.addToCart(apples, 2);
-      expect(shop.subtotal, 130);
-      expect(shop.total, 155);
-      await shop.addToCart(steak, 2); // 130 + 520 = 650
+      expect(shop.subtotal, 108);
+      expect(shop.total, 133);
+      await shop.addToCart(beef, 2); // 108 + 545 = 653
       expect(shop.deliveryFee, 0);
       expect(shop.cartCount, 4);
     });
@@ -140,15 +140,15 @@ void main() {
     test('order is saved and loaded again, each user has own data', () async {
       final shop = ShopData('a');
       await shop.addToCart(apples, 2);
-      await shop.toggleFavorite(steak);
+      await shop.toggleFavorite(beef);
       final order = await placeOrder(shop);
       expect(shop.cart, isEmpty);
-      expect(order.total, 155);
+      expect(order.total, 133);
 
       final reopened = ShopData('a');
       await reopened.load();
-      expect(reopened.orders.single.total, 155);
-      expect(reopened.isFavorite(steak), isTrue);
+      expect(reopened.orders.single.total, 133);
+      expect(reopened.isFavorite(beef), isTrue);
 
       final other = ShopData('b');
       await other.load();
@@ -158,7 +158,7 @@ void main() {
       final shop = ShopData('a');
       await shop.addToCart(apples);
       final first = await placeOrder(shop);
-      await shop.addToCart(steak);
+      await shop.addToCart(beef);
       final second = await placeOrder(shop);
       expect(first.id, isNot(second.id));
       expect(shop.orders.first.id, second.id);

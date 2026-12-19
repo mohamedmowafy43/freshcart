@@ -138,10 +138,10 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: BorderRadius.circular(20),
             ),
           ),
-          Positioned(
-            right: 12,
-            bottom: 8,
-            child: Image.asset('assets/products/strawberry.png', width: 104),
+          const Positioned(
+            right: 20,
+            top: 18,
+            child: Icon(Icons.delivery_dining, color: Colors.white, size: 96),
           ),
           Positioned(
             left: 20,

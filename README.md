@@ -12,7 +12,7 @@ Final project for **Prof. Training In Mobile App Programming (CIT3200)**, AASTMT
 ## Features
 
 - **Account:** register, log in, stay logged in, edit profile, log out
-- **Browse:** 43 products in 9 categories, with discounts and sorting by price or name
+- **Browse:** 53 products in 9 categories, with discounts and sorting by price or name
 - **Search:** results change while you type
 - **Cart:** change quantities, remove products, see the delivery fee (free from EGP 500)
 - **Checkout:** receiver, mobile number, address, delivery time and payment on delivery, all validated
@@ -80,7 +80,7 @@ flutter test
 ## Limits
 
 - Accounts and orders are stored only on the phone. There is no server, so no real store receives the orders.
-- Products and prices are demonstration data.
+- Products and prices are demonstration data. The prices are close to the Egyptian market in December 2026.
 - The customer marks an order as received. There is no live tracking.
 
 ## Team 3:2AM
@@ -89,4 +89,4 @@ Amr Bassem Mostafa (team leader), Anas Mohamed Mostafa, Abdelrahman Mohamed Ahme
 
 ## Credits
 
-Product pictures: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
+The product photos are real photos with free licenses from Wikimedia Commons, Flickr and other free collections. The author and license of each photo are in [IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md).

@@ -141,15 +141,14 @@ class CartScreen extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            Container(
-              width: 64,
-              height: 64,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppTheme.lightGreen,
-                borderRadius: BorderRadius.circular(12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                product.image,
+                width: 64,
+                height: 64,
+                fit: BoxFit.cover,
               ),
-              child: Image.asset(product.image),
             ),
             const SizedBox(width: 12),
             Expanded(
