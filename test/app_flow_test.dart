@@ -122,7 +122,7 @@ void main() {
 
     await tester.enterText(field('Address'), '12 El Nozha St, flat 3');
     await tapText(tester, 'Delivery time');
-    await tester.tap(find.text('Tomorrow, 10 AM - 12 PM').last);
+    await tester.tap(find.textContaining('10 AM - 12 PM').last);
     await tester.pumpAndSettle();
     expect(find.text('Address is required'), findsNothing); // fixed errors go
     expect(find.text('Choose a delivery time'), findsNothing);
@@ -199,7 +199,7 @@ void main() {
       await tapText(tester, 'Checkout');
       await tester.enterText(field('Address'), '12 El Nozha St, flat 3');
       await tapText(tester, 'Delivery time');
-      await tester.tap(find.text('Tomorrow, 10 AM - 12 PM').last);
+      await tester.tap(find.textContaining('10 AM - 12 PM').last);
       await tester.pumpAndSettle();
       await tapText(tester, 'Place order');
       await tapText(tester, 'View my orders');

@@ -67,10 +67,10 @@ void main() {
     test('past delivery slots are not offered', () {
       final morning = getDeliverySlots(DateTime(2026, 12, 20, 8));
       final night = getDeliverySlots(DateTime(2026, 12, 20, 22));
-      expect(morning.first, 'Today, 10 AM - 12 PM');
+      expect(morning.first, '20 Dec, 10 AM - 12 PM');
       expect(morning.length, 12);
       expect(night.length, 6);
-      expect(night.first, startsWith('Tomorrow'));
+      expect(night.first, '21 Dec, 10 AM - 12 PM');
     });
   });
 
@@ -116,7 +116,7 @@ void main() {
           customerName: 'Amr',
           phone: '01012345678',
           address: '12 El Nozha St, flat 3',
-          deliverySlot: 'Tomorrow, 10 AM - 12 PM',
+          deliverySlot: '21 Dec, 10 AM - 12 PM',
           paymentMethod: 'Cash on delivery',
         );
 
